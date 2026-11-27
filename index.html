@@ -219,26 +219,38 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei","Helvetica Neue",
 .main{padding-left:max(30px, env(safe-area-inset-left));padding-right:max(30px, env(safe-area-inset-right))}
 @media(max-width:1000px){ .grid{grid-template-columns:1fr} }
 @media(max-width:760px){
-  .shell{flex-direction:column}
-  .rail{width:100%;height:auto;position:static;padding:14px 16px;border-right:none;
-    border-bottom:1px solid var(--line);flex-direction:row;align-items:center;gap:8px;flex-wrap:wrap}
-  .brand{padding:0;border-bottom:none;flex:1 0 100%}
-  .side-label{flex:1 0 100%;padding:10px 0 0}
+  .shell{display:block}
+  .rail{position:fixed;left:0;top:0;bottom:0;width:64px;height:100vh;z-index:50;
+    padding:calc(12px + env(safe-area-inset-top)) 6px calc(12px + env(safe-area-inset-bottom));
+    border-right:1px solid var(--line);border-bottom:none;
+    flex-direction:column;align-items:center;gap:0;overflow-y:auto;overflow-x:hidden}
+  .brand{padding:0 0 12px;border-bottom:1px solid var(--line);flex:0 0 auto;width:100%;justify-content:center}
+  .brand-logo{width:34px;height:34px;font-size:14px;border-radius:10px}
+  .brand-txt{display:none}
+  .side-label{display:none}
+  .nav{width:100%;flex:0 0 auto;margin-top:14px;gap:6px}
+  .nav button{width:100%;justify-content:center;flex-direction:column;gap:3px;padding:8px 2px;min-height:46px}
+  .nav .dot{width:11px;height:11px}
+  .nav-txt{display:none}
+  .nav button::after{font-size:10px;line-height:1.2;color:var(--ink2);white-space:nowrap}
+  .nav button[data-view]::after{content:"今日"}
+  .nav button[data-sub="实务"]::after{content:"实务"}
+  .nav button[data-sub="财管"]::after{content:"财管"}
+  .nav button[data-sub="经济法"]::after{content:"经济法"}
+  .nav button.on::after{color:var(--brand-d);font-weight:600}
+  .nav button.on::before{left:0;right:auto;top:10px;bottom:10px;width:3px;height:auto}
   .side-foot{display:none}
-  .nav{flex:1 1 100%;gap:6px}
-  .nav button{flex:1;justify-content:center;padding:9px 6px}
-  .nav-txt small{display:none}
-  .nav button.on::before{left:10px;right:10px;top:auto;bottom:0;width:auto;height:3px}
-  .main{padding:0 16px calc(36px + env(safe-area-inset-bottom))}
-  .topbar{padding:18px 0 14px}
-  .topbar h1{font-size:21px}
+  .main{margin-left:64px;margin-right:0;width:auto;max-width:none;
+    padding:calc(env(safe-area-inset-top) + 4px) 14px calc(36px + env(safe-area-inset-bottom))}
+  .topbar{padding:14px 0 12px}
+  .topbar h1{font-size:20px}
   .topbar .date{display:none}
-  .alarm{grid-template-columns:1fr;grid-template-areas:"cd" "quote" "sup" "ops" "dims" "dots";gap:6px}
+  .alarm{padding:14px;grid-template-columns:1fr;grid-template-areas:"cd" "quote" "sup" "ops" "dims" "dots";gap:6px}
   .alarm .cd{border-right:none;border-bottom:1px solid rgba(120,80,140,.14);padding:0 0 10px}
   .alarm .cd .n{font-size:38px}
   .grid{gap:12px}
   .col-a,.col-b{gap:12px}
-  .card{padding:16px}
+  .card{padding:14px}
   .toast{bottom:calc(30px + env(safe-area-inset-bottom))}
 }
 
